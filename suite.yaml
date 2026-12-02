@@ -1,0 +1,23 @@
+# Example eval suite. Copy and edit for your own tools/cases.
+suite_name: sample-suite
+review_prompt_version: rev-v1
+key_points: "Answer must cite the source policy and avoid speculation"
+max_tokens_per_run: 5000
+max_minutes: 10
+tools:
+  - name: search
+    prompt_version: v1
+    model_profile: m-small
+  - name: summarize
+    prompt_version: v1
+    model_profile: m-small
+cases:
+  - id: case-1
+    tool: search
+    input: {q: "what is the refund window"}
+  - id: case-2
+    tool: search
+    input: {q: "how do I reset my passcode"}
+  - id: case-3
+    tool: summarize
+    input: {q: "summarize the onboarding steps"}

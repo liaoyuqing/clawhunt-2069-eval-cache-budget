@@ -1,0 +1,3 @@
+﻿{"run_id": "9ecb33ac-a900-4e5d-b113-879852c4c96f", "suite": "budget-suite", "mode": "smoke", "status": "budget_exceeded", "exit_code": 4, "cases_total": 10, "completed": 2, "cached": 0, "skipped_budget": 8, "cache_hit_rate": 0.0, "subject_calls": 2, "review_calls": 2, "subject_tokens": 126, "review_tokens": 108, "total_tokens": 234, "skipped_case_ids": ["case-2", "case-3", "case-4", "case-5", "case-6", "case-7", "case-8", "case-9"], "wall_seconds": 4.282}
+RESULT budget_exceeded exit_code=4
+ EXIT=4

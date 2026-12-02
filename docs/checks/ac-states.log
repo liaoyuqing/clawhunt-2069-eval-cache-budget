@@ -1,0 +1,19 @@
+AC | item | expected | actual | evidence
+AC1 | second smoke run subject_calls | 0 | 0 | docs/checks/run-smoke-2.log
+AC1 | second smoke run cached cases | 3 of 3 | 3 | docs/checks/run-smoke-2.log
+AC1 | second smoke run cache_hit_rate | 1.0 | 1.0 | docs/checks/run-smoke-2.log
+AC1 | first smoke run subject_calls | 3 | 3 | docs/checks/run-smoke-1.log
+AC1 | eval_run_case status for cached cases | cached | cached x3 | docs/checks/eval_run_case-status.log
+AC2 | nightly subject_calls (warm cache present) | equals case count (3) | 3 | docs/checks/run-nightly.log
+AC2 | nightly cache_hit_rate | 0.0 | 0.0 | docs/checks/run-nightly.log
+AC2 | nightly writes cache entries | no new rows used | 0 cached | docs/checks/run-nightly.log
+AC3 | budget-status on token overrun | budget_exceeded | budget_exceeded | docs/checks/run-budget.log
+AC3 | process exit code on budget overrun | 4 | 4 | docs/checks/run-budget.log
+AC3 | skipped cases listed | skipped_budget entries | 8 | docs/checks/run-budget.log
+AC3 | reverse control high cap completes | exit 0 | 0 | tests/test_runner.py::test_ac3_reverse_control_high_cap_completes_exit_0
+AC4 | subject_tokens vs review_tokens | separated, unequal | 228 vs 114 | docs/checks/ac4-separate-streams.log
+AC4 | subject_calls vs review_calls | separated | 3 vs 3 | docs/checks/ac4-separate-streams.log
+AC4 | subject_duration_ms vs review_duration_ms | separated | 36 vs 21 | docs/checks/ac4-separate-streams.log
+ALL | pytest suite | all pass | 58 passed | docs/checks/pytest.log
+ALL | migration on PostgreSQL 16 | exit 0, tables created | exit 0 | docs/checks/pg16-migration.log
+ALL | clear_cache only subject of one tool | remove subject only | 4 subject, review retained | docs/checks/clear-cache.log

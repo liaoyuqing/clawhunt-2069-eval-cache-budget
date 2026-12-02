@@ -1,0 +1,40 @@
+suite_name: budget-suite
+review_prompt_version: rev-v1
+key_points: "cite the policy"
+max_tokens_per_run: 150
+max_minutes: 10
+tools:
+  - name: search
+    prompt_version: v1
+    model_profile: m-small
+cases:
+  - id: case-0
+    tool: search
+    input: {q: "budget-query-0"}
+  - id: case-1
+    tool: search
+    input: {q: "budget-query-1"}
+  - id: case-2
+    tool: search
+    input: {q: "budget-query-2"}
+  - id: case-3
+    tool: search
+    input: {q: "budget-query-3"}
+  - id: case-4
+    tool: search
+    input: {q: "budget-query-4"}
+  - id: case-5
+    tool: search
+    input: {q: "budget-query-5"}
+  - id: case-6
+    tool: search
+    input: {q: "budget-query-6"}
+  - id: case-7
+    tool: search
+    input: {q: "budget-query-7"}
+  - id: case-8
+    tool: search
+    input: {q: "budget-query-8"}
+  - id: case-9
+    tool: search
+    input: {q: "budget-query-9"}

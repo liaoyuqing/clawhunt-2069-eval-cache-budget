@@ -1,0 +1,92 @@
+﻿python.exe : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarn
+ing: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:336
++ ... nv:PYTHONPATH=$dst; $out=(& $py -m pytest -o addopts= -v 2>&1 | Out-S ...
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Admini...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio wil
+l default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly i
+n order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "pack
+age", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.7.0'}, 'Plugins': {'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: C:\tmp\v2069
+configfile: pytest.ini
+testpaths: tests
+plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 58 items
+
+tests/test_api.py::test_health PASSED                                    [  1%]
+tests/test_api.py::test_clear_endpoint_clears_subject PASSED             [  3%]
+tests/test_api.py::test_clear_endpoint_404s_for_missing_run PASSED       [  5%]
+tests/test_budget.py::test_token_accumulation_split PASSED               [  6%]
+tests/test_budget.py::test_not_exceeded_within_cap PASSED                [  8%]
+tests/test_budget.py::test_token_exceeded PASSED                         [ 10%]
+tests/test_budget.py::test_minutes_exceeded_with_fake_clock PASSED       [ 12%]
+tests/test_budget.py::test_minutes_not_exceeded PASSED                   [ 13%]
+tests/test_budget.py::test_no_limits_never_exceeds PASSED                [ 15%]
+tests/test_cache_keys.py::test_same_input_same_key PASSED                [ 17%]
+tests/test_cache_keys.py::test_key_is_32_hex_chars PASSED                [ 18%]
+tests/test_cache_keys.py::test_key_is_order_insensitive_for_input_dict PASSED [ 20%]
+tests/test_cache_keys.py::test_different_prompt_version_differs PASSED   [ 22%]
+tests/test_cache_keys.py::test_different_model_profile_differs PASSED    [ 24%]
+tests/test_cache_keys.py::test_different_org_differs PASSED              [ 25%]
+tests/test_cache_keys.py::test_different_tool_differs PASSED             [ 27%]
+tests/test_cache_keys.py::test_review_key_changes_with_any_component PASSED [ 29%]
+tests/test_cache_store.py::test_put_then_get_roundtrip PASSED            [ 31%]
+tests/test_cache_store.py::test_miss_returns_none PASSED                 [ 32%]
+tests/test_cache_store.py::test_redis_and_db_both_hold_payload PASSED    [ 34%]
+tests/test_cache_store.py::test_expires_at_is_14_days_out PASSED         [ 36%]
+tests/test_cache_store.py::test_db_backed_get_after_redis_flush PASSED   [ 37%]
+tests/test_cache_store.py::test_expired_db_entry_is_not_returned PASSED  [ 39%]
+tests/test_cache_store.py::test_clear_by_tool_only_subject PASSED        [ 41%]
+tests/test_cache_store.py::test_clear_by_tool_removes_redis_and_db PASSED [ 43%]
+tests/test_cache_store.py::test_clear_by_tool_leaves_other_tools PASSED  [ 44%]
+tests/test_cache_store.py::test_hit_count_increments_on_db_backed_hit PASSED [ 46%]
+tests/test_cli.py::test_cli_smoke_completes_exit_0 PASSED                [ 48%]
+tests/test_cli.py::test_cli_budget_exceeds_exit_4 PASSED                 [ 50%]
+tests/test_cli.py::test_cli_second_smoke_run_all_cached PASSED           [ 51%]
+tests/test_cli.py::test_cli_nightly_report_shape PASSED                  [ 53%]
+tests/test_cli.py::test_cli_bad_config_exit_2 PASSED                     [ 55%]
+tests/test_config.py::test_from_env_reads_all_four PASSED                [ 56%]
+tests/test_config.py::test_missing_database_url_raises PASSED            [ 58%]
+tests/test_config.py::test_blank_value_raises PASSED                     [ 60%]
+tests/test_config.py::test_no_default_is_silently_applied PASSED         [ 62%]
+tests/test_config.py::test_missing_one_of_many_names_the_variable PASSED [ 63%]
+tests/test_reverse_controls.py::test_reverse_model_dimension_dropped_reuses_cache PASSED [ 65%]
+tests/test_reverse_controls.py::test_reverse_good_key_does_not_collapse_models PASSED [ 67%]
+tests/test_reverse_controls.py::test_reverse_nightly_using_cache_would_fail PASSED [ 68%]
+tests/test_runner.py::test_ac1_second_run_zero_subject_calls PASSED      [ 70%]
+tests/test_runner.py::test_ac1_second_run_marks_cached PASSED            [ 72%]
+tests/test_runner.py::test_ac1_changing_prompt_version_reinvokes PASSED  [ 74%]
+tests/test_runner.py::test_ac1_changing_model_profile_reinvokes PASSED   [ 75%]
+tests/test_runner.py::test_ac1_changing_case_input_reinvokes PASSED      [ 77%]
+tests/test_runner.py::test_ac1_second_run_hit_rate_is_full PASSED        [ 79%]
+tests/test_runner.py::test_ac1_first_run_hit_rate_zero PASSED            [ 81%]
+tests/test_runner.py::test_ac2_nightly_always_calls_subject PASSED       [ 82%]
+tests/test_runner.py::test_ac2_nightly_hit_rate_zero PASSED              [ 84%]
+tests/test_runner.py::test_ac2_nightly_writes_no_cache PASSED            [ 86%]
+tests/test_runner.py::test_ac3_token_overrun_exit_code_4 PASSED          [ 87%]
+tests/test_runner.py::test_ac3_skipped_cases_listed PASSED               [ 89%]
+tests/test_runner.py::test_ac3_budget_status_persisted PASSED            [ 91%]
+tests/test_runner.py::test_ac3_max_minutes_overrun_exit_code_4 PASSED    [ 93%]
+tests/test_runner.py::test_ac3_reverse_control_high_cap_completes_exit_0 PASSED [ 94%]
+tests/test_runner.py::test_ac4_subject_and_review_tokens_stored_separately PASSED [ 96%]
+tests/test_runner.py::test_ac4_calls_and_durations_separate PASSED       [ 98%]
+tests/test_runner.py::test_ac4_nightly_cached_none_still_splits PASSED   [100%]
+
+============================== warnings summary ===============================
+..\..\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 58 passed, 1 warning in 26.03s ========================
+ EXIT=0

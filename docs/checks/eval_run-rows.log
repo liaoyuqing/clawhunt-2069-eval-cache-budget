@@ -1,0 +1,5 @@
+mode|status|hit_rate|subject_calls|review_calls|subject_tokens|review_tokens|subject_ms|review_ms
+smoke|completed|0.0|3|3|228|114|36|21
+smoke|completed|1.0|0|0|0|0|0|0
+nightly|completed|0.0|3|3|228|114|36|21
+smoke|budget_exceeded|0.0|2|2|126|108|24|14
